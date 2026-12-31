@@ -1,36 +1,77 @@
+<div align="center">
+
+<img src="assets/io.github.Ghostyshka.Snowdrift.svg" width="88" height="88" alt="Snowdrift logo" />
+
 # Snowdrift
 
-Cross-platform desktop snowfall overlay written in **Rust** with realistic crystal snowflakes, snowdrift accumulation physics, window-ledge snow, an animated snowball-rolling cat, live settings UI (English / Українська), and system tray integration.
+**A lightweight, native Rust desktop snowfall overlay with realistic crystal snowflakes, window-ledge snowdrifts, and a snowball-rolling winter cat.**
 
-## Features
+[![Release](https://img.shields.io/github/v/release/Ghostyshka/Snowdrift?style=flat-square&color=38bdf8)](https://github.com/Ghostyshka/Snowdrift/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Ghostyshka/Snowdrift/release.yml?style=flat-square&label=CI%20%26%20Release)](https://github.com/Ghostyshka/Snowdrift/actions)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)](LICENSE)
+[![Binary Size](https://img.shields.io/badge/binary-3.6%20MB-818cf8?style=flat-square)](#benchmarks)
 
-- **Click-Through Multi-Monitor Overlay**
-  - **Linux Wayland (COSMIC, Sway, KDE, Hyprland):** Native `wlr-layer-shell` (`gtk-layer-shell`) transparent surface synced to each monitor's VSync (`GTK FrameClock`), switchable between **Always on Top** and **Desktop Background (Behind Windows)**.
-  - **Linux X11:** ARGB visual click-through overlay across all connected monitors.
-  - **Windows:** Per-pixel alpha `UpdateLayeredWindow` (`WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW`) across the virtual screen.
-- **Realistic Snowflakes & Smooth Performance**
-  - Six-fold crystalline snowflakes (dendrites, star plates, fern stars) with gentle rotation, plus a classic soft-dots mode.
-  - Pre-rendered sprite atlas cache for smooth 60–144+ FPS even with 1000+ snowflakes.
-- **Snowdrift Accumulation & Window Ledges**
-  - Natural 1D heightmap snowdrifts with angle-of-repose slope relaxation and edge-avalanche shedding.
-  - Accumulates on top ledges of open windows (and floating docks/panels on COSMIC Wayland) on **COSMIC Wayland**, **Linux X11**, and **Windows (DWM)**, shedding snow dynamically when windows move, resize, or close.
-- **Snow-Sweeping Cat**
-  - When bottom snowdrifts reach 50% of the configured max height (or on demand via **Summon Cat**), a winter cat walks across the screen rolling all accumulated snow into a growing snowball.
-- **Live Settings, Bilingual UI & System Tray**
-  - Instant live-reload settings window in **English** and **Ukrainian (Українська)** saved automatically to TOML.
-  - Native D-Bus `StatusNotifierItem` tray on Linux (COSMIC / KDE / GNOME AppIndicator) and Win32 tray icon on Windows.
-  - Automatic pause on fullscreen apps/games and optional launch at login.
+<br />
+
+<a href="https://github.com/Ghostyshka/Snowdrift/releases/latest/download/Snowdrift-windows-x86_64.exe">
+  <img src="https://img.shields.io/badge/Download%20for%20Windows-.exe%20(portable)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" />
+</a>
+&nbsp;
+<a href="https://github.com/Ghostyshka/Snowdrift/releases/latest/download/snowdrift-linux-x86_64.tar.gz">
+  <img src="https://img.shields.io/badge/Download%20for%20Linux-.tar.gz%20(x86__64)-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux" />
+</a>
+
+<br /><br />
+
+<img src="assets/demo.gif" width="640" alt="Snowdrift live demo" />
+
+</div>
+
+---
+
+## Why Snowdrift?
+
+Most desktop snow effects are bloated Electron apps (200+ MB RAM) or break on modern **Wayland** desktops. **Snowdrift** is written in native **Rust**:
+
+- **Truly click-through & non-intrusive** — never steals focus or blocks mouse clicks. Switch on the fly between **Always on Top** and **Desktop Background (Behind Windows)**.
+- **Real snowdrift physics** — snow piles up naturally at the bottom of your screen, on top of open windows (and the COSMIC floating dock), tapers smoothly at the edges, and sheds dynamically when you drag or close windows.
+- **Snow-sweeping winter cat** — when snow reaches 50% height (or whenever you click **Summon Cat**), a cat walks across your screen rolling the snow into a growing snowball.
+- **60–144+ FPS smooth** — pre-rendered 6-fold crystal sprite atlas synced to your monitor's VSync (`GTK FrameClock` on Linux).
+- **Zero-friction controls** — live settings window (**English** & **Українська**), system tray menu, automatic pause in fullscreen games/videos, and optional login autostart.
+
+---
+
+## Benchmarks
+
+Measured on **Pop!_OS 24.04 (COSMIC Wayland)**, **Intel Core i7-13620H** (16 threads), **Dual Monitor** (`1920×1080` + `2560×1440` running simultaneously):
+
+<div align="center">
+  <img src="assets/benchmarks.svg" width="820" alt="Snowdrift Performance Benchmarks" />
+</div>
+
+| Profile | Snowflakes (×2 monitors) | Memory (RSS) | Total System CPU | Binary Size |
+| :--- | :---: | :---: | :---: | :---: |
+| **Default** | 140 (280 total) | **49.6 MB** | **4.32%** | **3.6 MB** |
+| **Medium** | 400 (800 total) | **52.2 MB** | **4.64%** | **3.6 MB** |
+| **Blizzard** | 1000 (2000 total) | **65.8 MB** | **4.76%** | **3.6 MB** |
+
+> Scaling snowflakes **7×** (from 140 to 1000 per monitor) adds only **+0.44% CPU** thanks to the pre-rendered crystal sprite cache.
+
+---
 
 ## Installation
 
-### Download Prebuilt Releases (Recommended)
+### Windows (10 / 11)
 
-Download the latest release from the [GitHub Releases](https://github.com/Ghostyshka/Snowdrift/releases) page:
+1. Download [**Snowdrift-windows-x86_64.exe**](https://github.com/Ghostyshka/Snowdrift/releases/latest/download/Snowdrift-windows-x86_64.exe).
+2. Double-click to run — it starts in your system tray (or run `.\Snowdrift-windows-x86_64.exe --settings` to open settings immediately).
 
-- **Windows:** Download `Snowdrift-windows-x86_64.exe` and run it directly (no installer required).
-- **Linux (`x86_64`):** Download `snowdrift-linux-x86_64.tar.gz`, extract it, and install locally:
+### Linux (Wayland COSMIC / Sway / KDE / X11)
+
+#### Option 1: Prebuilt binary (recommended)
 
 ```bash
+curl -LO https://github.com/Ghostyshka/Snowdrift/releases/latest/download/snowdrift-linux-x86_64.tar.gz
 tar -xzf snowdrift-linux-x86_64.tar.gz
 cd snowdrift-linux-x86_64
 
@@ -39,61 +80,39 @@ install -Dm644 assets/io.github.Ghostyshka.Snowdrift.desktop ~/.local/share/appl
 install -Dm644 assets/io.github.Ghostyshka.Snowdrift.svg ~/.local/share/icons/hicolor/scalable/apps/io.github.Ghostyshka.Snowdrift.svg
 ```
 
-> Make sure `~/.local/bin` is in your `PATH`, and `libgtk-3-0`, `libgtk-layer-shell0`, and `libcairo2` are installed on your system.
-
-### Build from Source
-
-#### Linux (Pop!_OS 24.04 COSMIC / Ubuntu / Debian)
+Run from your app launcher (**Snowdrift**) or terminal:
 
 ```bash
-sudo apt update
+snowdrift --settings
+```
+
+> Runtime dependencies on Debian/Ubuntu/Pop!_OS: `sudo apt install libgtk-3-0 libgtk-layer-shell0 libcairo2`
+
+#### Option 2: Build from source
+
+```bash
 sudo apt install libgtk-3-dev libgtk-layer-shell-dev libcairo2-dev pkg-config
-
 git clone https://github.com/Ghostyshka/Snowdrift.git
 cd Snowdrift
 cargo build --release
+./target/release/snowdrift --settings
 ```
 
-Run directly:
-
-```bash
-./target/release/snowdrift            # starts in background with system tray icon
-./target/release/snowdrift --settings # opens the settings window on launch
-```
-
-#### Windows
-
-Requires the [Rust toolchain](https://rustup.rs/) (MSVC):
-
-```powershell
-git clone https://github.com/Ghostyshka/Snowdrift.git
-cd Snowdrift
-cargo build --release
-.\target\release\snowdrift.exe --settings
-```
-
-#### Flatpak (COSMIC Store / Flathub)
+#### Option 3: Flatpak (COSMIC Store / Flathub)
 
 ```bash
 flatpak-builder --user --install --force-clean build-dir packaging/flatpak/io.github.Ghostyshka.Snowdrift.yml
 flatpak run io.github.Ghostyshka.Snowdrift
 ```
 
+---
+
 ## Configuration
 
-Settings are saved automatically in TOML format:
+All settings update live and are saved automatically in TOML format:
 
 - **Linux:** `~/.config/snowdrift/config.toml`
 - **Windows:** `%APPDATA%\Ghostyshka\Snowdrift\config\config.toml`
-
-## Publishing a Release
-
-GitHub Actions (`.github/workflows/release.yml`) automatically lints, tests, builds Linux (`tar.gz`) and Windows (`.exe`) artifacts, and publishes a GitHub Release when a version tag is pushed:
-
-```bash
-git tag v0.1.0
-git push origin main --tags
-```
 
 ## License
 
