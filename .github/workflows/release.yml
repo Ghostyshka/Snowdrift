@@ -15,7 +15,10 @@ jobs:
     name: Linux (x86_64)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        shell: bash
+        run: |
+          git clone --depth=1 --branch "${GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}.git" .
 
       - name: Install GTK3 & Layer Shell system dependencies
         run: |
@@ -52,7 +55,10 @@ jobs:
     name: Windows (x86_64 .exe)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        shell: bash
+        run: |
+          git clone --depth=1 --branch "${GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}.git" .
 
       - uses: dtolnay/rust-toolchain@stable
         with:
