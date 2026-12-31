@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.Ghostyshka.Snowdrift</id>
+  <name>Snowdrift</name>
+  <summary>Desktop snowfall overlay with snowdrift accumulation physics</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.Ghostyshka">
+    <name>Ghostyshka</name>
+  </developer>
+  <description>
+    <p>
+      Snowdrift brings gentle, customizable snowfall directly onto your desktop across all monitors.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Click-through transparent overlay supporting Wayland (gtk-layer-shell / COSMIC) and X11</li>
+      <li>Realistic snowdrift accumulation with natural slope physics and window-top ledges on X11</li>
+      <li>Live settings window and StatusNotifier system tray controls</li>
+      <li>Automatic pause when fullscreen games or videos are active</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.Ghostyshka.Snowdrift.desktop</launchable>
+  <url type="homepage">https://github.com/Ghostyshka/Snowdrift</url>
+  <url type="bugtracker">https://github.com/Ghostyshka/Snowdrift/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-31"/>
+  </releases>
+</component>

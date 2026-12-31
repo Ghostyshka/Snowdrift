@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Snowdrift
+Comment=Desktop snowfall overlay with snowdrift accumulation physics
+Exec=snowdrift
+Icon=io.github.Ghostyshka.Snowdrift
+Terminal=false
+Categories=Utility;Amusement;DesktopSettings;
+Keywords=snow;winter;overlay;desktop;cosmic;wayland;
+StartupNotify=false
+Actions=Settings;
+
+[Desktop Action Settings]
+Name=Snowdrift Settings
+Exec=snowdrift --settings

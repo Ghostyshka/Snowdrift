@@ -1,0 +1,94 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    name: Linux (x86_64)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install GTK3 & Layer Shell system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libgtk-layer-shell-dev libcairo2-dev pkg-config
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Lint & Test
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test --all-targets
+
+      - name: Build Release Binary
+        run: |
+          cargo build --release --locked
+          mkdir -p dist/snowdrift-linux-x86_64
+          cp target/release/snowdrift dist/snowdrift-linux-x86_64/
+          cp -r assets dist/snowdrift-linux-x86_64/
+          cp LICENSE README.md dist/snowdrift-linux-x86_64/
+          tar -C dist -czf snowdrift-linux-x86_64.tar.gz snowdrift-linux-x86_64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snowdrift-linux-x86_64
+          path: snowdrift-linux-x86_64.tar.gz
+
+  build-windows:
+    name: Windows (x86_64 .exe)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Lint & Test
+        run: |
+          cargo clippy --all-targets -- -D warnings
+          cargo test --all-targets
+
+      - name: Build Release .exe
+        run: |
+          cargo build --release --locked
+          cp target/release/snowdrift.exe Snowdrift-windows-x86_64.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snowdrift-windows-x86_64
+          path: Snowdrift-windows-x86_64.exe
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-linux, build-windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/snowdrift-linux-x86_64/snowdrift-linux-x86_64.tar.gz
+            artifacts/snowdrift-windows-x86_64/Snowdrift-windows-x86_64.exe
+          generate_release_notes: true

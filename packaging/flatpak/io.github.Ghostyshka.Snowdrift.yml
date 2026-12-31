@@ -1,0 +1,49 @@
+app-id: io.github.Ghostyshka.Snowdrift
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: snowdrift
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --filesystem=xdg-config/autostart:create
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/snowdrift/cargo
+
+modules:
+  - name: gtk-layer-shell
+    buildsystem: meson
+    config-opts:
+      - -Dexamples=false
+      - -Ddocs=false
+      - -Dtests=false
+      - -Dvapi=false
+      - -Dintrospection=false
+    sources:
+      - type: archive
+        url: https://github.com/wmww/gtk-layer-shell/archive/refs/tags/v0.8.2.tar.gz
+        sha256: 7ad6ef23392e9eb2d6a0fa0ad8fffa1c9bf0cebdbecefdab8ff6ab2da27a1588
+
+  - name: snowdrift
+    buildsystem: simple
+    build-options:
+      build-args:
+        - --share=network
+    build-commands:
+      - cargo build --release --locked
+      - install -Dm755 target/release/snowdrift /app/bin/snowdrift
+      - install -Dm644 assets/io.github.Ghostyshka.Snowdrift.desktop /app/share/applications/io.github.Ghostyshka.Snowdrift.desktop
+      - install -Dm644 assets/io.github.Ghostyshka.Snowdrift.metainfo.xml /app/share/metainfo/io.github.Ghostyshka.Snowdrift.metainfo.xml
+      - install -Dm644 assets/io.github.Ghostyshka.Snowdrift.svg /app/share/icons/hicolor/scalable/apps/io.github.Ghostyshka.Snowdrift.svg
+    sources:
+      - type: dir
+        path: ../..
