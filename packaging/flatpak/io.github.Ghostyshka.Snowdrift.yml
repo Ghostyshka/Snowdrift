@@ -35,15 +35,15 @@ modules:
 
   - name: snowdrift
     buildsystem: simple
-    build-options:
-      build-args:
-        - --share=network
     build-commands:
-      - cargo build --release --locked
+      - cargo --offline fetch --manifest-path Cargo.toml --verbose
+      - cargo --offline build --release --locked
       - install -Dm755 target/release/snowdrift /app/bin/snowdrift
       - install -Dm644 assets/io.github.Ghostyshka.Snowdrift.desktop /app/share/applications/io.github.Ghostyshka.Snowdrift.desktop
       - install -Dm644 assets/io.github.Ghostyshka.Snowdrift.metainfo.xml /app/share/metainfo/io.github.Ghostyshka.Snowdrift.metainfo.xml
       - install -Dm644 assets/io.github.Ghostyshka.Snowdrift.svg /app/share/icons/hicolor/scalable/apps/io.github.Ghostyshka.Snowdrift.svg
     sources:
-      - type: dir
-        path: ../..
+      - type: git
+        url: https://github.com/Ghostyshka/Snowdrift.git
+        tag: v0.1.0
+      - cargo-sources.json

@@ -5,26 +5,43 @@
   <summary>Desktop snowfall overlay with snowdrift accumulation physics</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <developer id="io.github.Ghostyshka">
+  <developer id="io.github.ghostyshka">
     <name>Ghostyshka</name>
   </developer>
   <description>
     <p>
       Snowdrift brings gentle, customizable snowfall directly onto your desktop across all monitors.
+      Written in native Rust for minimal memory and CPU usage.
     </p>
     <p>Features:</p>
     <ul>
-      <li>Click-through transparent overlay supporting Wayland (gtk-layer-shell / COSMIC) and X11</li>
-      <li>Realistic snowdrift accumulation with natural slope physics and window-top ledges on X11</li>
-      <li>Live settings window and StatusNotifier system tray controls</li>
+      <li>Click-through transparent overlay supporting Wayland (wlr-layer-shell / COSMIC) and X11</li>
+      <li>Pre-rendered crystal snowflakes synced to your monitor VSync for smooth 60-144+ FPS</li>
+      <li>Realistic snowdrift accumulation with natural slope physics, window-top ledges, and a snowball-rolling winter cat</li>
+      <li>Live settings window (English and Ukrainian) and StatusNotifier system tray controls</li>
       <li>Automatic pause when fullscreen games or videos are active</li>
     </ul>
   </description>
   <launchable type="desktop-id">io.github.Ghostyshka.Snowdrift.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Snowdrift snowfall overlay with window snowdrifts and snowball-rolling cat</caption>
+      <image type="source" width="1280" height="720">https://raw.githubusercontent.com/Ghostyshka/Snowdrift/main/assets/screenshot.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#dbeafe</color>
+    <color type="primary" scheme_preference="dark">#1e3a5f</color>
+  </branding>
   <url type="homepage">https://github.com/Ghostyshka/Snowdrift</url>
   <url type="bugtracker">https://github.com/Ghostyshka/Snowdrift/issues</url>
+  <url type="vcs-browser">https://github.com/Ghostyshka/Snowdrift</url>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="0.1.0" date="2026-12-31"/>
+    <release version="0.1.0" date="2026-12-31">
+      <description>
+        <p>Initial release with Wayland/X11 multi-monitor snowfall, snowdrift physics, window ledges, snowball-rolling cat, and English/Ukrainian settings UI.</p>
+      </description>
+    </release>
   </releases>
 </component>
