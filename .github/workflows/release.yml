@@ -91,10 +91,16 @@ jobs:
         with:
           path: artifacts
 
+      - name: Generate SHA256 Checksums
+        run: |
+          cd artifacts
+          sha256sum snowdrift-linux-x86_64/snowdrift-linux-x86_64.tar.gz snowdrift-windows-x86_64/Snowdrift-windows-x86_64.exe > SHA256SUMS.txt
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
             artifacts/snowdrift-linux-x86_64/snowdrift-linux-x86_64.tar.gz
             artifacts/snowdrift-windows-x86_64/Snowdrift-windows-x86_64.exe
+            artifacts/SHA256SUMS.txt
           generate_release_notes: true

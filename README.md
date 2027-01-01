@@ -66,6 +66,8 @@ Measured on **Pop!_OS 24.04 (COSMIC Wayland)**, **Intel Core i7-13620H** (16 thr
 1. Download [**Snowdrift-windows-x86_64.exe**](https://github.com/Ghostyshka/Snowdrift/releases/latest/download/Snowdrift-windows-x86_64.exe).
 2. Double-click to run — it starts in your system tray (or run `.\Snowdrift-windows-x86_64.exe --settings` to open settings immediately).
 
+> **Note about Windows SmartScreen / Defender:** Because this open-source binary is not signed with a paid EV code-signing certificate, Windows may show a SmartScreen warning on first launch. Click **More info → Run anyway** (you can verify the binary's hash against `SHA256SUMS.txt` in the release, or build it directly from source via `cargo build --release`).
+
 ### Linux (Wayland COSMIC / Sway / KDE / X11)
 
 #### Option 1: Prebuilt binary (recommended)
